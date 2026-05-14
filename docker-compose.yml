@@ -1,0 +1,47 @@
+version: '3'
+
+services:
+
+  web:
+    image: nginx:latest
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./web:/usr/share/nginx/html
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf
+
+  api:
+    build: ./api
+
+    ports:
+      - "3000:3000"
+
+  mysql:
+    image: mysql:8
+
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: empresa
+
+    ports:
+      - "3306:3306"
+
+  mail:
+    image: mailhog/mailhog
+
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+  asterisk:
+    image: andrius/asterisk
+
+    ports:
+      - "5060:5060/udp"
+      - "10000-10010:10000-10010/udp"
+
+    volumes:
+      - ./asterisk/sip.conf:/etc/asterisk/sip.conf
+      - ./asterisk/extensions.conf:/etc/asterisk/extensions.conf
